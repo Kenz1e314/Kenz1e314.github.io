@@ -157,8 +157,14 @@
 
         let scene = 1;
         //Fixing display
-            let sidepanel = document.getElementById("sidePanel");
+        // NEW EDITS (12/13/2026)--Hopefully fixes loading issue (used GenAI to determine cause and relevant fix)
+        let sidepanel = document.getElementById("sidePanel");
+        window.addEventListener("load", () => {
             sidepanel.style.maxHeight = mazeImage.height +"px";
+        });
+        window.addEventListener("resize", () => {
+            sidepanel.style.maxHeight = mazeImage.height +"px";
+        });
 
         mazeImage.onclick = function(){
             let x = event.offsetX;
