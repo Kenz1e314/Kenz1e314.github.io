@@ -160,8 +160,15 @@ let mazeImage = document.getElementById("mazeImage");
 let notes = document.getElementById("notes");
 let scene = 1;
         //First, fixing display
+        // NEW EDITS (12/13/2026)--Hopefully fixes loading issue
         let sidepanel = document.getElementById("sidePanel");
-        sidepanel.style.maxHeight = mazeImage.height +"px";
+        window.addEventListener("load", () => {
+            sidepanel.style.maxHeight = mazeImage.height +"px";
+        });
+        window.addEventListener("resize", () => {
+            sidepanel.style.maxHeight = mazeImage.height +"px";
+        });
+        
 
 
 //Clicking for clues
